@@ -20,7 +20,6 @@
  * pmars.c: main(), toplevel, initialization, cleanup
  * $Id: pmars.c,v 1.1.1.1 2000/08/20 13:29:40 iltzu Exp $
  */
-
 #include <stdio.h>
 #if defined(unix) || defined(VMS) || defined(SDLGRAPHX)
 #include <signal.h>
@@ -67,6 +66,7 @@
 #include <signal.h>
 void _cdecl sighandler(int);
 #endif
+
 
 #ifdef NEW_STYLE
 void    init(void);
@@ -140,10 +140,7 @@ is386:
 
 #if defined(DOSTXTGRAPHX) || defined(DOSGRXGRAPHX) || defined(LINUXGRAPHX) \
     || defined(XWINGRAPHX) || defined(SDLGRAPHX) || defined(STDGRAPHX)
-void
-decode_vopt(option)
-  int     option;
-{
+void decode_vopt(int option) { // removed K&R style.
 #if defined(XWINGRAPHX)
   extern int xDisplayType;        /* defined in xwindisp.c */
 
@@ -270,10 +267,7 @@ sighandler(dummy)
 #endif                                /* unix */
 
 
-void
-Exit(errorcode)
-  int     errorcode;
-{
+void Exit(int errorcode){		// removed K&R style.
 #if defined(CURSESGRAPHX)
   end_curses();                        /* Restore terminal to sane mode */
 #else
@@ -300,11 +294,7 @@ Exit(errorcode)
 #endif
 }
 
-int
-main(argc, argv)
-  int     argc;
-  char  **argv;
-{
+int main(int argc, char *argv[]){ // removed K&R style.
 #if defined(unix) && !defined(DJGPP) 
 #ifdef SIGINT
   signal(SIGINT, sighandler);
