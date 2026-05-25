@@ -269,10 +269,10 @@ static void automaton(), dfashell(), expand(), encode();
 
 /* ************************** Functions ***************************** */
 
-static ref_st *
-lookup(symn)
-  char   *symn;
-{
+//static ref_st *
+//lookup(char *symn)  char   *symn;
+//{
+static ref_st * lookup(char *symn){ // updated K&R style
   ref_st *curtbl;
   grp_st *symtable;
 
@@ -303,31 +303,25 @@ newtbl()
 
 /* ******************************************************************* */
 
-static grp_st *
-addsym(symn, curgroup)
-  char   *symn;
-  grp_st *curgroup;
-{
+static grp_st * addsym(char   *symn, grp_st *curgroup){ // JS: updated K&R style
   grp_st *symgrp;
 
-  if ((symgrp = (grp_st *) MALLOC(sizeof(grp_st))) != NULL)
-    if ((symgrp->symn = pstrdup(symn)) != NULL)
+  if ((symgrp = (grp_st *) MALLOC(sizeof(grp_st))) != NULL){
+    if ((symgrp->symn = pstrdup(symn)) != NULL){
       symgrp->nextsym = curgroup;
+      }
     else {
       FREE(symgrp);
       MEMORYERROR;
     }
+    }						// JS: added braces.
 
   return symgrp;
 }
 
 /* ******************************************************************* */
 
-static void
-addpredef(symn, value)
-  char   *symn;
-  U32_T   value;
-{
+static void addpredef(char   *symn, U32_T   value){ // JS: K&R style removed.
   grp_st *lsymtbl = NULL;
   line_st *aline;
 
@@ -371,35 +365,30 @@ addpredefs()
 
 /* Add line, with sline and lline, it is possible to add line to multiple
    group of inst */
-static void
-addline(vline, src, lspnt)
-  char   *vline;
-  src_st *src;
-  uShrt   lspnt;
+static void addline(char   *vline, src_st *src,  uShrt   lspnt) // JS: K&R style removed
 {
   line_st *temp;
-  if ((temp = (line_st *) MALLOC(sizeof(line_st))) != NULL)
+  if ((temp = (line_st *) MALLOC(sizeof(line_st))) != NULL){
+  
     if ((temp->vline = pstrdup(vline)) != NULL) {
       temp->dbginfo = (dbginfo ? TRUE : FALSE);
       temp->linesrc = src;
       temp->nextline = NULL;
-      if (sline[lspnt])                /* First come first serve */
+      if (sline[lspnt]) {               /* First come first serve */
         lline[lspnt] = lline[lspnt]->nextline = temp;
-      else                        /* lline init depends on sline */
+        }else{                        /* lline init depends on sline */
         sline[lspnt] = lline[lspnt] = temp;
+        }
     } else {
       FREE(temp);
       MEMORYERROR;
     }
+    } // JS: braces added.
 }
 
 /* ******************************************************************* */
 
-static src_st *
-addlinesrc(src, loc)
-  char   *src;
-  uShrt   loc;
-{
+static src_st * addlinesrc(char   *src, uShrt   loc){ // JS: K&R removed.
   src_st *alinesrc;
 
   if ((alinesrc = (src_st *) MALLOC(sizeof(src_st))) == NULL)
@@ -416,10 +405,7 @@ addlinesrc(src, loc)
 
 /* ******************************************************************* */
 
-static void
-disposeline(aline)
-  line_st *aline;
-{
+static void disposeline(line_st *aline){ // JS: K&R removed.
   line_st *tmp;
 
   while ((tmp = aline) != NULL) {
@@ -431,9 +417,7 @@ disposeline(aline)
 
 /* ******************************************************************* */
 
-static void
-disposegrp(agrp)
-  grp_st *agrp;
+static void disposegrp(grp_st *agrp) // JS: K&R removed.
 {
   grp_st *tmp;
 
@@ -446,10 +430,7 @@ disposegrp(agrp)
 
 /* ******************************************************************* */
 
-static void
-disposetbl(atbl, btbl)
-  ref_st *atbl, *btbl;
-{
+static void disposetbl(ref_st *atbl, ref_st *btbl){  // JS: K&R removed.
   ref_st *tmp;
 
   while ((tmp = atbl) != btbl) {
@@ -462,8 +443,7 @@ disposetbl(atbl, btbl)
 /* ******************************************************************* */
 
 /* clear all allocated mem */
-static void
-cleanmem()
+static void cleanmem(void)
 {
   disposeline(sline[0]);
   disposeline(sline[1]);
@@ -478,8 +458,7 @@ cleanmem()
 /* ******************************************************************* */
 
 /* show symbol informations */
-static void
-show_lbl()
+static void show_lbl(void)
 {
   ref_st *aref;
   grp_st *agrp;
@@ -530,10 +509,8 @@ show_lbl()
 /* ******************************************************************* */
 
 /* Show information about the EQU processing */
-static void
-show_info(sspnt)
-  uShrt   sspnt;
-{
+static void show_info(uShrt   sspnt){  // JS: K&R removed.
+
   line_st *aline;
 
   sprintf(outs, afterPass, pass);
@@ -551,10 +528,7 @@ show_info(sspnt)
 /* ******************************************************************* */
 
 /* Remove trailing comment from str */
-static void
-nocmnt(str)
-  char   *str;
-{
+static void nocmnt(char   *str){  // JS: K&R removed.
   while (*str && (*str != com_sym))
     str++;
   *str = '\0';
@@ -562,11 +536,7 @@ nocmnt(str)
 
 /* ******************************************************************* */
 
-static int
-globalswitch(str, idx, loc, lspnt)
-  char   *str;
-  uShrt   idx, loc, lspnt;
-{
+static int globalswitch(char   *str, uShrt   idx, uShrt loc, uShrt lspnt){ // JS: K&R removed.
   uChar   i;
   i = (uChar) idx;
 
@@ -612,13 +582,7 @@ globalswitch(str, idx, loc, lspnt)
 
 /* ******************************************************************* */
 
-static void
-lineswitch(str, dest, idx, aline)        /* line switch */
-  char   *str;
-  char   *dest;
-  uShrt   idx;
-  line_st *aline;
-{
+static void lineswitch(  char   *str, char   *dest,  uShrt   idx,  line_st *aline) {       /* line switch */ // K&R removed.
   int     evalerr;
   uChar   i;
   i = (uChar) idx;
@@ -677,10 +641,7 @@ lineswitch(str, dest, idx, aline)        /* line switch */
 /* ******************************************************************* */
 
 /* stst && wangsawm v0.4.0: output for different displays */
-static void
-textout(str)
-  char   *str;
-{
+static void textout(char   *str){ // K&R removed.
 #ifdef MACGRAPHX
   macputs(str);
 #else
@@ -732,12 +693,7 @@ textout(str)
 
 /* ******************************************************************* */
 
-static void
-errprn(code, aline, arg)
-  errType code;
-  line_st *aline;
-  char   *arg;
-{
+static void errprn(errType code,  line_st *aline, char   *arg){ // JS: K&R Removed.
   char    abuf[MAXALLCHAR];
 
   errorcode = PARSEERR;
@@ -985,12 +941,7 @@ static line_st *aline;
 /* ******************************************************************* */
 
 /* Here is the automaton */
-static void
-automaton(expr, state, cell)
-  char   *expr;
-  stateCol state;
-  mem_struct *cell;
-{
+static void automaton(char   *expr, stateCol state,  mem_struct *cell){ // JS: K&R Removed.
   uChar   idx = 0;
   char   *tmp;
   ref_st *atbl;
@@ -1321,11 +1272,7 @@ automaton(expr, state, cell)
 
 /* ******************************************************************* */
 
-static void
-dfashell(expr, cell)
-  char   *expr;
-  mem_struct *cell;
-{
+static void dfashell(char   *expr,  mem_struct *cell){ // JS: K&R removed.
   cell->A_mode = (FIELD_T) ch_in_set('$', addr_sym);
   cell->B_mode = (FIELD_T) ch_in_set('$', addr_sym);
   modifier = MODNUM;                /* marked as not used */
@@ -1462,10 +1409,7 @@ dfashell(expr, cell)
 
 /* ******************************************************************* */
 
-static int
-normalize(value)
-  long    value;
-{
+static int normalize(  long    value){ // K&R Removed.
   while (value >= (long) coreSize)
     value -= (long) coreSize;
   while (value < 0)
@@ -1476,9 +1420,7 @@ normalize(value)
 /* ******************************************************************* */
 /* assemble into instBank */
 
-static void
-encode(sspnt)
-  uShrt   sspnt;
+static void encode(  uShrt   sspnt) // JS: K&R removed.
 {
   int evalerrA, evalerrB;
   long    resultA, resultB;
@@ -1492,6 +1434,7 @@ encode(sspnt)
     }
     warrior[curWarrior].instLen = line;
 
+	// JS: adding braces here will take effort... take care.
     if (line)
       if ((warrior[curWarrior].instBank = base = (mem_struct *)
            MALLOC((line + 1) * sizeof(mem_struct))) != NULL) {
@@ -1570,10 +1513,7 @@ encode(sspnt)
 
 /* ******************************************************************* */
 
-static int
-blkfor(expr, dest)
-  char   *expr, *dest;
-{
+static int blkfor(char   *expr, char *dest){ // JS: K&R Removed.
   int evalerr;
   line_st *cline;
   long    result;
@@ -1657,11 +1597,7 @@ blkfor(expr, dest)
 
 /* ******************************************************************* */
 
-static int
-equtbl(expr, dest)
-  char   *expr;
-  char   *dest;
-{
+static int equtbl(char   *expr,  char   *dest){ // JS: K&R REmoved.
   line_st *cline, *pline = NULL;
   uChar   i;
 
@@ -1710,12 +1646,7 @@ equtbl(expr, dest)
 
 /* ******************************************************************* */
 
-static int
-equsub(expr, dest, wdecl, tbl)
-  char   *expr, *dest;
-  int     wdecl;
-  ref_st *tbl;
-{
+static int equsub(char   *expr, char *dest, int     wdecl,  ref_st *tbl){ // JS: K&R removed.
   line_st *cline;
 
   tbl->visit = 1;
@@ -1748,10 +1679,7 @@ equsub(expr, dest, wdecl, tbl)
 /* recursively traverse the buffer */
 /* buf[] has to be "" */
 static int
-trav2(buffer, dest, wdecl)
-  char   *buffer, *dest;
-  int     wdecl;
-{
+trav2(char   *buffer, char *dest,  int     wdecl){
   int evalerr;
   uChar   idxp = 0;
   ref_st *tbl;
@@ -1937,10 +1865,7 @@ trav2(buffer, dest, wdecl)
 /* ******************************************************************* */
 
 /* collect and expand equ */
-static void
-expand(sspnt)
-  uShrt   sspnt;
-{
+static void expand(  uShrt   sspnt){ // JS: K&R removed.
   dspnt = 1 - sspnt;
   disposeline(sline[dspnt]);
   sline[dspnt] = NULL;
@@ -1969,12 +1894,7 @@ expand(sspnt)
 
 /* ******************************************************************* */
 
-int
-parse(expr, cell, loc)
-  char   *expr;
-  mem_struct *cell;
-  ADDR_T  loc;
-{
+int parse( char   *expr, mem_struct *cell, ADDR_T  loc){
   int evalerrA, evalerrB;
   long    resultA, resultB;
   mem_struct tmp;
@@ -2065,10 +1985,7 @@ parse(expr, cell, loc)
 static char stdinstart = 0;
 
 int
-assemble(fName, aWarrior)
-  char   *fName;
-  int     aWarrior;
-{
+assemble( char   *fName,  int     aWarrior){
   FILE   *infp;
   uChar   cont = TRUE, conLine = FALSE, i;
   int     ri = 0;
