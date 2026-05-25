@@ -1,3 +1,5 @@
+Latest development version is 0.9.6-dev found at https://corewar.co.uk/pmars.htm.  They don't appear to be on github.
+
 README for pMARS version 0.9.0 - portable corewar system with ICWS'94 extensions
 
 ____________________
