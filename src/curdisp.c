@@ -232,10 +232,7 @@ init_curses()
 
 /* create a new window for specified page.
    All pages except CORE_PAGE are in non-interactive mode. */
-win_t  *
-createwindow(lines, cols, y, x, page)
-  int     lines, cols, y, x, page;
-{
+win_t  * createwindow(int     lines, int cols, int y, int x, int page){ // JS: removed K&R
   win_t  *awin;
 
   if ((awin = (win_t *) malloc(sizeof(win_t))) &&
@@ -252,8 +249,7 @@ createwindow(lines, cols, y, x, page)
   return awin;
 }
 
-int
-newpg()
+int newpg(void)
 {
   int     pg = 0;
   win_t  *awin;
@@ -278,9 +274,7 @@ newpg()
          GRAPHERR);
 }
 
-void
-cur_display_init()
-{
+void cur_display_init(void){ // JS: void input param added.
   int     idx, statuslines, corelines;
 
   init_curses();
@@ -304,10 +298,7 @@ cur_display_init()
   scale = 1 + (coreSize - 1) / (corelines * COLS);
 }
 
-void
-update_statusline(round_num)
-  int     round_num;
-{
+void update_statusline(int     round_num){ // K&R style removed.
   int xpos = 0;
   if (warriors < 3) {
     werase(corewin2);
@@ -340,10 +331,7 @@ update_statusline(round_num)
   wrefresh(corewin2);
 }
 
-void
-switch_page(page)
-  int     page;
-{
+void switch_page(int     page){
   win_t  *win;
 
   for (win = globalwin; win; win = win->nextwin)
@@ -367,10 +355,7 @@ switch_page(page)
   wrefresh(curwin);
 }
 
-void
-closewin(page)
-  int     page;
-{
+void closewin(int page){
   win_t  *w, *p;
   for (p = NULL, w = globalwin; w; p = w, w = w->nextwin)
     if (w->page == page)
@@ -393,10 +378,7 @@ closewin(page)
 #define openCWin(lines, cols, page) \
  winUp(lines, cols, (LINES-(lines))/2, (COLS-(cols))/2, page)
 
-void
-text_panel_update(newpanel)
-  int     newpanel;
-{
+void text_panel_update(int     newpanel){ // JS: K&R style removed.
   if (curPanel == newpanel)
     return;
 
@@ -421,30 +403,19 @@ text_panel_update(newpanel)
   curPanel = newpanel;
 }
 
-void
-clear_page5()
-{
+void clear_page5(void){ // JS: void added.
   wclear(curwin);
   wrefresh(curwin);
 }
 
-void
-aputs5(str, attr)
-  char   *str;
-  int     attr;
-{
+void aputs5( char   *str, int     attr){
   int     y, x;
   getyx(curwin, y, x);
   for (; *str; str++)
     waddch(curwin, (char) *str);
 }
 
-char   *
-agets5(str, maxchar, attr)
-  char   *str;
-  int     attr;
-  int     maxchar;
-{
+char   * agets5( char   *str,  int     attr,  int     maxchar) { // JS: K&R style removed.
   if (inputRedirection) {
     return fgets(str, maxchar, stdin);
   } else {
@@ -515,18 +486,14 @@ agets5(str, maxchar, attr)
 }
 
 /* must only be called from cdb() */
-void
-text_display_clear()
-{
+void text_display_clear(void ){ // JS: void added.
   if (use_color)
     wbkgdset(corewin, COLOR_PAIR(0));
   werase(corewin);
   wrefresh(corewin);
 }
 
-void
-text_display_close()
-{
+void text_display_close(void){ // JS: void added.
   if (displayLevel) {
     update_statusline(round_num - 1);
     mvwaddstr(corewin, 0, 0, pressAnyKey);
@@ -545,11 +512,7 @@ text_display_close()
  * memory, close all windows first and revert the previous tty mode + setting
  */
 
-void
-escape(s, p, errCode)
-  char   *s, *p;
-  int     errCode;
-{
+void escape(char   *s, char *p, int     errCode){ // JS: K&R style removed.
   clear();
   refresh();
   nl();
@@ -564,9 +527,7 @@ escape(s, p, errCode)
   exit(errCode);
 }
 
-void
-end_curses()
-{
+void end_curses(void) {			// JS: void added.
   if (curwin) {
     while (globalwin)
       closewin(globalwin->page);
@@ -574,16 +535,11 @@ end_curses()
   }
 }
 
-void
-winupdate()
-{
+void winupdate(void){			// JS: void added.
   wrefresh(curwin);
 }
 
-void
-SetCursor(x, y)
-  int     x, y;
-{
+void SetCursor(int     x, int y){
   wmove(curwin, y, x);
 }
 #endif

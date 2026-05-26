@@ -269,10 +269,7 @@ static void automaton(), dfashell(), expand(), encode();
 
 /* ************************** Functions ***************************** */
 
-//static ref_st *
-//lookup(char *symn)  char   *symn;
-//{
-static ref_st * lookup(char *symn){ // updated K&R style
+static ref_st * lookup(  char   *symn){			// JS: got rid o K&R
   ref_st *curtbl;
   grp_st *symtable;
 
@@ -287,8 +284,7 @@ static ref_st * lookup(char *symn){ // updated K&R style
 
 /* ******************************************************************* */
 
-static void
-newtbl()
+static void newtbl(void )			// JS: explicit void
 {
   ref_st *curtbl;
   if ((curtbl = (ref_st *) MALLOC(sizeof(ref_st))) != NULL) {
@@ -303,25 +299,23 @@ newtbl()
 
 /* ******************************************************************* */
 
-static grp_st * addsym(char   *symn, grp_st *curgroup){ // JS: updated K&R style
+static grp_st * addsym(char   *symn,  grp_st *curgroup){ // JS: got rid of K&R style
   grp_st *symgrp;
 
-  if ((symgrp = (grp_st *) MALLOC(sizeof(grp_st))) != NULL){
-    if ((symgrp->symn = pstrdup(symn)) != NULL){
+  if ((symgrp = (grp_st *) MALLOC(sizeof(grp_st))) != NULL)
+    if ((symgrp->symn = pstrdup(symn)) != NULL)
       symgrp->nextsym = curgroup;
-      }
     else {
       FREE(symgrp);
       MEMORYERROR;
     }
-    }						// JS: added braces.
 
   return symgrp;
 }
 
 /* ******************************************************************* */
 
-static void addpredef(char   *symn, U32_T   value){ // JS: K&R style removed.
+static void addpredef(  char   *symn, U32_T   value){			// JS: gotr rid of K&R
   grp_st *lsymtbl = NULL;
   line_st *aline;
 
@@ -340,8 +334,7 @@ static void addpredef(char   *symn, U32_T   value){ // JS: K&R style removed.
 
 /* ******************************************************************* */
 
-static void
-addpredefs()
+static void addpredefs(void )		// JS: explicit void added.
 {
   /* predefined constants */
   addpredef("CORESIZE", (U32_T) coreSize);
@@ -365,30 +358,26 @@ addpredefs()
 
 /* Add line, with sline and lline, it is possible to add line to multiple
    group of inst */
-static void addline(char   *vline, src_st *src,  uShrt   lspnt) // JS: K&R style removed
-{
+static void addline(char   *vline, src_st *src,  uShrt   lspnt){
   line_st *temp;
-  if ((temp = (line_st *) MALLOC(sizeof(line_st))) != NULL){
-  
+  if ((temp = (line_st *) MALLOC(sizeof(line_st))) != NULL)
     if ((temp->vline = pstrdup(vline)) != NULL) {
       temp->dbginfo = (dbginfo ? TRUE : FALSE);
       temp->linesrc = src;
       temp->nextline = NULL;
-      if (sline[lspnt]) {               /* First come first serve */
+      if (sline[lspnt])                /* First come first serve */
         lline[lspnt] = lline[lspnt]->nextline = temp;
-        }else{                        /* lline init depends on sline */
+      else                        /* lline init depends on sline */
         sline[lspnt] = lline[lspnt] = temp;
-        }
     } else {
       FREE(temp);
       MEMORYERROR;
     }
-    } // JS: braces added.
 }
 
 /* ******************************************************************* */
 
-static src_st * addlinesrc(char   *src, uShrt   loc){ // JS: K&R removed.
+static src_st * addlinesrc( char   *src, uShrt   loc){		// JS: got rid of K&R
   src_st *alinesrc;
 
   if ((alinesrc = (src_st *) MALLOC(sizeof(src_st))) == NULL)
@@ -405,7 +394,7 @@ static src_st * addlinesrc(char   *src, uShrt   loc){ // JS: K&R removed.
 
 /* ******************************************************************* */
 
-static void disposeline(line_st *aline){ // JS: K&R removed.
+static void disposeline( line_st *aline){		// JS: got rid of K&R
   line_st *tmp;
 
   while ((tmp = aline) != NULL) {
@@ -417,8 +406,7 @@ static void disposeline(line_st *aline){ // JS: K&R removed.
 
 /* ******************************************************************* */
 
-static void disposegrp(grp_st *agrp) // JS: K&R removed.
-{
+static void disposegrp( grp_st *agrp){			// JS: got rid of K&R
   grp_st *tmp;
 
   while ((tmp = agrp) != NULL) {
@@ -430,7 +418,7 @@ static void disposegrp(grp_st *agrp) // JS: K&R removed.
 
 /* ******************************************************************* */
 
-static void disposetbl(ref_st *atbl, ref_st *btbl){  // JS: K&R removed.
+static void disposetbl( ref_st *atbl,  ref_st *btbl){		// JS: got rid of K&R
   ref_st *tmp;
 
   while ((tmp = atbl) != btbl) {
@@ -443,8 +431,7 @@ static void disposetbl(ref_st *atbl, ref_st *btbl){  // JS: K&R removed.
 /* ******************************************************************* */
 
 /* clear all allocated mem */
-static void cleanmem(void)
-{
+static void cleanmem(void){					// JS: inserted explicit Void
   disposeline(sline[0]);
   disposeline(sline[1]);
   sline[0] = sline[1] = NULL;
@@ -458,8 +445,7 @@ static void cleanmem(void)
 /* ******************************************************************* */
 
 /* show symbol informations */
-static void show_lbl(void)
-{
+static void show_lbl(void){					// JS: inserted explicity void
   ref_st *aref;
   grp_st *agrp;
   line_st *aline;
@@ -509,8 +495,7 @@ static void show_lbl(void)
 /* ******************************************************************* */
 
 /* Show information about the EQU processing */
-static void show_info(uShrt   sspnt){  // JS: K&R removed.
-
+static void show_info( uShrt   sspnt){		// JS: no K&R here.
   line_st *aline;
 
   sprintf(outs, afterPass, pass);
@@ -528,7 +513,7 @@ static void show_info(uShrt   sspnt){  // JS: K&R removed.
 /* ******************************************************************* */
 
 /* Remove trailing comment from str */
-static void nocmnt(char   *str){  // JS: K&R removed.
+static void nocmnt(char   *str){				// JS: got rid of K&R signature.
   while (*str && (*str != com_sym))
     str++;
   *str = '\0';
@@ -536,7 +521,7 @@ static void nocmnt(char   *str){  // JS: K&R removed.
 
 /* ******************************************************************* */
 
-static int globalswitch(char   *str, uShrt   idx, uShrt loc, uShrt lspnt){ // JS: K&R removed.
+static int globalswitch(char   *str, uShrt   idx, uShrt loc, uShrt lspnt){ 	//JS: got rid of K&S Signature.
   uChar   i;
   i = (uChar) idx;
 
@@ -582,7 +567,7 @@ static int globalswitch(char   *str, uShrt   idx, uShrt loc, uShrt lspnt){ // JS
 
 /* ******************************************************************* */
 
-static void lineswitch(  char   *str, char   *dest,  uShrt   idx,  line_st *aline) {       /* line switch */ // K&R removed.
+static void lineswitch(char   *str,   char   *dest,  uShrt   idx,  line_st *aline){		// JS: K&R signature gone.
   int     evalerr;
   uChar   i;
   i = (uChar) idx;
@@ -641,7 +626,7 @@ static void lineswitch(  char   *str, char   *dest,  uShrt   idx,  line_st *alin
 /* ******************************************************************* */
 
 /* stst && wangsawm v0.4.0: output for different displays */
-static void textout(char   *str){ // K&R removed.
+static void textout(  char   *str){			// JS: K&R removed.
 #ifdef MACGRAPHX
   macputs(str);
 #else
@@ -693,7 +678,7 @@ static void textout(char   *str){ // K&R removed.
 
 /* ******************************************************************* */
 
-static void errprn(errType code,  line_st *aline, char   *arg){ // JS: K&R Removed.
+static void errprn( errType code,  line_st *aline,  char   *arg){
   char    abuf[MAXALLCHAR];
 
   errorcode = PARSEERR;
@@ -941,7 +926,7 @@ static line_st *aline;
 /* ******************************************************************* */
 
 /* Here is the automaton */
-static void automaton(char   *expr, stateCol state,  mem_struct *cell){ // JS: K&R Removed.
+static void automaton(char   *expr,   stateCol state,  mem_struct *cell){
   uChar   idx = 0;
   char   *tmp;
   ref_st *atbl;
@@ -1272,7 +1257,7 @@ static void automaton(char   *expr, stateCol state,  mem_struct *cell){ // JS: K
 
 /* ******************************************************************* */
 
-static void dfashell(char   *expr,  mem_struct *cell){ // JS: K&R removed.
+static void dfashell(char   *expr,  mem_struct *cell){			// JS: got rid of K&R
   cell->A_mode = (FIELD_T) ch_in_set('$', addr_sym);
   cell->B_mode = (FIELD_T) ch_in_set('$', addr_sym);
   modifier = MODNUM;                /* marked as not used */
@@ -1409,7 +1394,7 @@ static void dfashell(char   *expr,  mem_struct *cell){ // JS: K&R removed.
 
 /* ******************************************************************* */
 
-static int normalize(  long    value){ // K&R Removed.
+static int normalize(long    value){			// JS: got rid of K&R
   while (value >= (long) coreSize)
     value -= (long) coreSize;
   while (value < 0)
@@ -1420,8 +1405,7 @@ static int normalize(  long    value){ // K&R Removed.
 /* ******************************************************************* */
 /* assemble into instBank */
 
-static void encode(  uShrt   sspnt) // JS: K&R removed.
-{
+static void encode( uShrt   sspnt){				// JS: got rid of K&R
   int evalerrA, evalerrB;
   long    resultA, resultB;
   mem_struct *base;
@@ -1434,7 +1418,6 @@ static void encode(  uShrt   sspnt) // JS: K&R removed.
     }
     warrior[curWarrior].instLen = line;
 
-	// JS: adding braces here will take effort... take care.
     if (line)
       if ((warrior[curWarrior].instBank = base = (mem_struct *)
            MALLOC((line + 1) * sizeof(mem_struct))) != NULL) {
@@ -1513,7 +1496,7 @@ static void encode(  uShrt   sspnt) // JS: K&R removed.
 
 /* ******************************************************************* */
 
-static int blkfor(char   *expr, char *dest){ // JS: K&R Removed.
+static int blkfor( char   *expr, char *dest){			// JS: got rid of K&R signature.
   int evalerr;
   line_st *cline;
   long    result;
@@ -1597,7 +1580,7 @@ static int blkfor(char   *expr, char *dest){ // JS: K&R Removed.
 
 /* ******************************************************************* */
 
-static int equtbl(char   *expr,  char   *dest){ // JS: K&R REmoved.
+static int equtbl( char   *expr,  char   *dest){		// JS: got rid of K&R signature.
   line_st *cline, *pline = NULL;
   uChar   i;
 
@@ -1646,7 +1629,7 @@ static int equtbl(char   *expr,  char   *dest){ // JS: K&R REmoved.
 
 /* ******************************************************************* */
 
-static int equsub(char   *expr, char *dest, int     wdecl,  ref_st *tbl){ // JS: K&R removed.
+static int equsub( char   *expr, char *dest,   int     wdecl,  ref_st *tbl){
   line_st *cline;
 
   tbl->visit = 1;
@@ -1678,8 +1661,7 @@ static int equsub(char   *expr, char *dest, int     wdecl,  ref_st *tbl){ // JS:
 
 /* recursively traverse the buffer */
 /* buf[] has to be "" */
-static int
-trav2(char   *buffer, char *dest,  int     wdecl){
+static int trav2(char   *buffer, char *dest,   int     wdecl){	// JS: got rid of K&R
   int evalerr;
   uChar   idxp = 0;
   ref_st *tbl;
@@ -1865,7 +1847,7 @@ trav2(char   *buffer, char *dest,  int     wdecl){
 /* ******************************************************************* */
 
 /* collect and expand equ */
-static void expand(  uShrt   sspnt){ // JS: K&R removed.
+static void expand(  uShrt   sspnt){			// JS: got rid of K&R signature.
   dspnt = 1 - sspnt;
   disposeline(sline[dspnt]);
   sline[dspnt] = NULL;
@@ -1894,7 +1876,7 @@ static void expand(  uShrt   sspnt){ // JS: K&R removed.
 
 /* ******************************************************************* */
 
-int parse( char   *expr, mem_struct *cell, ADDR_T  loc){
+int parse(char   *expr, mem_struct *cell, ADDR_T  loc){
   int evalerrA, evalerrB;
   long    resultA, resultB;
   mem_struct tmp;
@@ -1984,8 +1966,7 @@ int parse( char   *expr, mem_struct *cell, ADDR_T  loc){
 
 static char stdinstart = 0;
 
-int
-assemble( char   *fName,  int     aWarrior){
+int assemble(char   *fName,  int     aWarrior){
   FILE   *infp;
   uChar   cont = TRUE, conLine = FALSE, i;
   int     ri = 0;

@@ -20,6 +20,7 @@
  * pmars.c: main(), toplevel, initialization, cleanup
  * $Id: pmars.c,v 1.1.1.1 2000/08/20 13:29:40 iltzu Exp $
  */
+
 #include <stdio.h>
 #if defined(unix) || defined(VMS) || defined(SDLGRAPHX)
 #include <signal.h>
@@ -66,7 +67,6 @@
 #include <signal.h>
 void _cdecl sighandler(int);
 #endif
-
 
 #ifdef NEW_STYLE
 void    init(void);
@@ -140,7 +140,7 @@ is386:
 
 #if defined(DOSTXTGRAPHX) || defined(DOSGRXGRAPHX) || defined(LINUXGRAPHX) \
     || defined(XWINGRAPHX) || defined(SDLGRAPHX) || defined(STDGRAPHX)
-void decode_vopt(int option) { // removed K&R style.
+void decode_vopt(int     option){
 #if defined(XWINGRAPHX)
   extern int xDisplayType;        /* defined in xwindisp.c */
 
@@ -171,8 +171,7 @@ void decode_vopt(int option) { // removed K&R style.
 }
 #endif
 
-void
-init()
+void init(void)			// JS: void added
 {
   INITIALINST.opcode = (FIELD_T) DAT *8 + (FIELD_T) mF;
   INITIALINST.A_mode = INITIALINST.B_mode = (FIELD_T) DIRECT;
@@ -191,8 +190,7 @@ init()
 #endif
 }
 
-void
-body()
+void body(void)				// JS: void added.
 {
   int     i, j;
 
@@ -267,7 +265,7 @@ sighandler(dummy)
 #endif                                /* unix */
 
 
-void Exit(int errorcode){		// removed K&R style.
+void Exit(int     errorcode){
 #if defined(CURSESGRAPHX)
   end_curses();                        /* Restore terminal to sane mode */
 #else
@@ -294,7 +292,7 @@ void Exit(int errorcode){		// removed K&R style.
 #endif
 }
 
-int main(int argc, char *argv[]){ // removed K&R style.
+int main(int     argc, char  **argv){		// JS: removed K&R.
 #if defined(unix) && !defined(DJGPP) 
 #ifdef SIGINT
   signal(SIGINT, sighandler);

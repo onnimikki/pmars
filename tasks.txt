@@ -1,0 +1,8 @@
+jamessmith@Jamess-MacBook-Pro src % clear; make clean; clear; clear; make curses
+/Users/jamessmith/Documents/Research/corewar/corewar_variants/pmars-0.9.6-dev/src
+
+
+May 25:
+curdisp.c --> got rid of K&R signatures.
+pmars.c --> got rid of K&R signatures.
+asm.c --> got rid of K&R signatures.  (Still need to deal with if statements with limited braces.)
