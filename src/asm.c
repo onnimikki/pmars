@@ -302,13 +302,16 @@ static void newtbl(void )			// JS: explicit void
 static grp_st * addsym(char   *symn,  grp_st *curgroup){ // JS: got rid of K&R style
   grp_st *symgrp;
 
-  if ((symgrp = (grp_st *) MALLOC(sizeof(grp_st))) != NULL)
-    if ((symgrp->symn = pstrdup(symn)) != NULL)
+  if ((symgrp = (grp_st *) MALLOC(sizeof(grp_st))) != NULL) // JS: Refactored the braceless if-if-else with braces.  Assumed the else was tied to the innermost if.
+  {
+    if ((symgrp->symn = pstrdup(symn)) != NULL){
       symgrp->nextsym = curgroup;
+    }
     else {
       FREE(symgrp);
       MEMORYERROR;
     }
+  }
 
   return symgrp;
 }
@@ -360,19 +363,22 @@ static void addpredefs(void )		// JS: explicit void added.
    group of inst */
 static void addline(char   *vline, src_st *src,  uShrt   lspnt){
   line_st *temp;
-  if ((temp = (line_st *) MALLOC(sizeof(line_st))) != NULL)
+  // JS: refactored to have braces in here. ("add explicit braces to avoid dangling else")
+  if ((temp = (line_st *) MALLOC(sizeof(line_st))) != NULL){
     if ((temp->vline = pstrdup(vline)) != NULL) {
       temp->dbginfo = (dbginfo ? TRUE : FALSE);
       temp->linesrc = src;
       temp->nextline = NULL;
-      if (sline[lspnt])                /* First come first serve */
+      if (sline[lspnt]){                /* First come first serve */
         lline[lspnt] = lline[lspnt]->nextline = temp;
-      else                        /* lline init depends on sline */
+      }else{                        /* lline init depends on sline */
         sline[lspnt] = lline[lspnt] = temp;
+      }						// JS: added braces for inner if-else pair.
     } else {
       FREE(temp);
       MEMORYERROR;
     }
+  }							// JS: added brace for outermost if.
 }
 
 /* ******************************************************************* */
