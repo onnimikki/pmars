@@ -1416,6 +1416,7 @@ static void encode( uShrt   sspnt){				// JS: got rid of K&R
   long    resultA, resultB;
   mem_struct *base;
 
+	// JS: added curly braces to all conditionals.
   if (line <= MAXINSTR) {
 
     if (line > (uShrt) instrLim) {
@@ -1424,36 +1425,43 @@ static void encode( uShrt   sspnt){				// JS: got rid of K&R
     }
     warrior[curWarrior].instLen = line;
 
-    if (line)
+    if (line){ 			// JS: conditional 1a.
       if ((warrior[curWarrior].instBank = base = (mem_struct *)
            MALLOC((line + 1) * sizeof(mem_struct))) != NULL) {
         for (aline = sline[sspnt], line = 0; aline; aline = aline->nextline) {
           dfashell(aline->vline, (mem_struct *) base + line);
           if (errnum == 0) {
-            if (*A_expr == '\0')
+            if (*A_expr == '\0') { // JS: conditional 2a
               strcpy(A_expr, "0");
-            if (*B_expr == '\0')
+            } 	// conditional 2b
+            if (*B_expr == '\0'){ // JS: conditional 3a
               strcpy(B_expr, "0");
+            }	// conditioanl 3b
 
             if ((opcode == ENDOP) || (opcode == ORGOP)
 #ifdef SHARED_PSPACE
                 || (opcode == PINOP)
 #endif
-              )
+              ){ // JS: conditional 4a
               if ((evalerrA = eval_expr(B_expr, &resultB)) < OK_EXPR) {
-                if (evalerrA == DIV_ZERO)
+                if (evalerrA == DIV_ZERO){ // JS: conditional 5a
                   errprn(DIVERR, aline, "");
-                else
+                } // conditional 5b
+                else{		// JS: conditional 6a
                   errprn(EVLERR, aline, "");
+                } // conditional 6b
               } else {                /* by absolute */
-                if (evalerrA == OVERFLOW)
+                if (evalerrA == OVERFLOW){		// JS: conditional 7a
                   errprn(OFLERR, aline, "");
+                }		// conditional 7b
 
-                if ((opcode == ORGOP || opcode == PINOP) && SWITCH_8)
+                if ((opcode == ORGOP || opcode == PINOP) && SWITCH_8){		// JS: conditional 8a
                   errprn(M88ERR, aline, opname[opcode]);
+                }		// conditional 8b
 
-                if (opcode == ORGOP)
+                if (opcode == ORGOP){		// JS: conditional 9a
                   warrior[curWarrior].offset = normalize(resultB);
+                }		// conditional 9b
 #ifdef SHARED_PSPACE
                 else if (opcode == PINOP) {
                   warrior[curWarrior].pSpaceIDNumber = resultB;        /* not an address, no
@@ -1462,42 +1470,56 @@ static void encode( uShrt   sspnt){				// JS: got rid of K&R
                                                                          * been set */
                 }
 #endif
-                else if (resultB)
-                  if (warrior[curWarrior].offset)
+                else if (resultB){			// JS: condittional 10a
+                  if (warrior[curWarrior].offset){ // JS: conditional 11a
                     errprn(DOEERR, aline, "");
-                  else
+				  }	// conditional 11b
+                  else{			// JS: conditional 12a
                     warrior[curWarrior].offset = normalize(resultB);
+                  } // conditional 12b
+                }		// conditional 10b
                 /* else ignore 'end' with parameter == 0L */
               }
+            } // conditional 4b
             else if ((evalerrA = eval_expr(A_expr, &resultA)) < OK_EXPR) {
-              if (evalerrA == DIV_ZERO)
+              if (evalerrA == DIV_ZERO){		// JS: conditional 13a
                 errprn(DIVERR, aline, "");
-              else
+              }		// conditional 13b
+              else{		// JS: Conditional 14a
                 errprn(EVLERR, aline, "");
+              } // conditinoal 14b
             } else if ((evalerrB = eval_expr(B_expr, &resultB)) < OK_EXPR) {
-              if (evalerrB == DIV_ZERO)
+              if (evalerrB == DIV_ZERO){		// JS: conditional 15a
                 errprn(DIVERR, aline, "");
-              else
+              }		// conditional 15b
+              else{				// JS: conditional 16a
                 errprn(EVLERR, aline, "");
+              }					// JS: conditional 16b
             } else {
-              if (evalerrA == OVERFLOW || evalerrB == OVERFLOW)
+              if (evalerrA == OVERFLOW || evalerrB == OVERFLOW){ // JS: conditional 17a
                 errprn(OFLERR, aline, "");
+              }			// JS: conditional 17b
               base[line].A_value = (ADDR_T) normalize(resultA);
               base[line].B_value = (ADDR_T) normalize(resultB);
-              if ((base[line++].debuginfo = (FIELD_T) aline->dbginfo) != 0)
+              if ((base[line++].debuginfo = (FIELD_T) aline->dbginfo) != 0){ // JS: conditional 18a
                 debugState = BREAK;
+              }		// conditional 18b
             }
           }
-        }
+        } // JS: end of for loop
         if ((warrior[curWarrior].offset < 0) ||
-            (warrior[curWarrior].offset >= warrior[curWarrior].instLen))
+            (warrior[curWarrior].offset >= warrior[curWarrior].instLen)){ // JS: conditional 19a
           errprn(OFSERR, (line_st *) NULL, "");
-      } else
+        }			// conditional 19b
+      } else{		// JS: conditional 20a
         MEMORYERROR;
-    else
+        } // conditional 20b
+    } /* conditional 1b  */ else { /* JS: conditional 21a */
       errprn(ZLNERR, (line_st *) NULL, "");
-  } else
+      } /* conditional 21b */
+  } else{ // JS: conditional 22a 
     errprn(EXXERR, (line_st *) NULL, "");
+    } // 22b.
 }
 
 /* ******************************************************************* */
