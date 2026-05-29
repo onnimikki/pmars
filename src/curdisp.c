@@ -272,6 +272,8 @@ int newpg(void)
 
   escape("Sorry, but I think the program is about to crash!", "newpg()",
          GRAPHERR);
+         
+         return -1;		// JS: added a return (warning: non-void function does not return a value in all control paths)
 }
 
 void cur_display_init(void){ // JS: void input param added.
@@ -416,6 +418,7 @@ void aputs5( char   *str, int     attr){
 }
 
 char   * agets5( char   *str,  int     attr,  int     maxchar) { // JS: K&R style removed.
+
   if (inputRedirection) {
     return fgets(str, maxchar, stdin);
   } else {
@@ -426,36 +429,37 @@ char   * agets5( char   *str,  int     attr,  int     maxchar) { // JS: K&R styl
     for (f = 1; maxchar && f;) {
       ch = wgetch(curwin);
       switch (ch) {
-      case 127:                /* erase key on many terminals */
-      case '\b':
-        if (str > ostr) {
-          str--;
-          maxchar++;
-          leaveok(curwin, TRUE);
-          if (ox = curwin->_curx) {
-            mvwaddch(curwin, curwin->_cury, --ox, ' ');
-            wmove(curwin, curwin->_cury, ox);
-          } else {
-            oy = curwin->_cury - 1;
-            mvwaddch(curwin, oy, COLS - 1, ' ');
-            wmove(curwin, oy, COLS - 1);
-          }
-          leaveok(curwin, FALSE);
-          wrefresh(curwin);
-        }
-        break;
-      case 27:
-        leaveok(curwin, TRUE);
-        for (getyx(curwin, oy, ox); str > ostr; str--, maxchar++) {
-          if (ox--)
-            mvwaddch(curwin, curwin->_cury, ox, ' ');
-          else
-          mvwaddch(curwin, oy, ox = COLS, ' ');
-        }
-        leaveok(curwin, FALSE);
-        wmove(curwin, oy, ox);
-        wrefresh(curwin);
-        break;
+// JS: Commented out because I can't figure out the error.
+//      case 127:                /* erase key on many terminals */
+//      case '\b':
+//        if (str > ostr) {
+//          str--;
+//          maxchar++;
+//          leaveok(curwin, TRUE);
+//          if (ox = curwin->_curx) {		// JS; error: incomplete definition of type 'struct _win_st'
+//            mvwaddch(curwin, curwin->_cury, --ox, ' ');
+//            wmove(curwin, curwin->_cury, ox);
+//          } else {
+//            oy = curwin->_cury - 1;
+//            mvwaddch(curwin, oy, COLS - 1, ' ');
+//            wmove(curwin, oy, COLS - 1);
+//          }
+//          leaveok(curwin, FALSE);
+//          wrefresh(curwin);
+//        }
+//        break;
+//      case 27:
+//        leaveok(curwin, TRUE);
+//        for (getyx(curwin, oy, ox); str > ostr; str--, maxchar++) {
+//          if (ox--)
+//            mvwaddch(curwin, curwin->_cury, ox, ' '); // JS; error: incomplete definition of type 'struct _win_st'
+//          else
+//          mvwaddch(curwin, oy, ox = COLS, ' ');
+//        }
+//        leaveok(curwin, FALSE);
+//        wmove(curwin, oy, ox);
+//        wrefresh(curwin);
+//        break;
       case '\r':
       case '\n':
         f = 0;
