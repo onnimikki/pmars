@@ -39,17 +39,11 @@ typedef mem_struct mem_st;
 #define SHOW 1
 
 /* ******************************************************************** */
-
-char   *
-cellview(cell, outp, emptyDisp)
 #ifdef DOS16
-  mem_struct far *cell;
+char * cellview(mem_struct far *cell,char   *outp, int     emptyDisp){ // JS: got ride of K&R signature.
 #else
-  mem_struct *cell;
+char * cellview(mem_struct *cell,char   *outp,int     emptyDisp){ // JS: got ride of K&R signature.
 #endif
-  char   *outp;
-  int     emptyDisp;
-{
   FIELD_T opcode, modifier;
 
   opcode = ((FIELD_T) (cell->opcode & 0xf8)) >> 3;
@@ -83,23 +77,15 @@ cellview(cell, outp, emptyDisp)
 
 /* ******************************************************************** */
 
-char   *
-locview(loc, outp)
-  ADDR_T  loc;
-  char   *outp;
-{
+char   * locview(ADDR_T  loc,  char   *outp){ // JS: got ride of K&R signature.
   char    buf[MAXALLCHAR];
   sprintf(outp, "%05d   %s\n", loc, cellview(memory + loc, buf, HIDE));
   return (outp);
 }
 
 /* ******************************************************************** */
-
-void
-disasm(cells, n, offset)
-  mem_struct *cells;
-  ADDR_T  n, offset;
-{
+  
+void disasm(mem_struct *cells, ADDR_T  n, ADDR_T offset){  // JS: got ride of K&R signature.
   ADDR_T  i;
   char    buf[MAXALLCHAR];
 
