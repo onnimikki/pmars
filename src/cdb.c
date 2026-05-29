@@ -356,10 +356,7 @@ next_sub:;
 /*---------------------------------------------------------------------------
  cdb - main debugger loop, command dispatcher
  ---------------------------------------------------------------------------*/
-int
-cdb(message)
-  char   *message;
-{
+int cdb( char   *message){ // JS:  Modified function signature to remove K&R style
   char   *cmdStr, *fnStr, verbStr[MAXCMD + 1], argStr[MAXARG + 1];
   static long start, stop;
   int     argType, returnValue;
@@ -1070,10 +1067,7 @@ cdb(message)
 /*---------------------------------------------------------------------------
  queue - return address at process queue position
  ---------------------------------------------------------------------------*/
-ADDR_T
-queue(index)
-  int     index;
-{
+ADDR_T queue(int     index){		// JS: K&R style removed.
   index = (index % QW->tasks + QW->tasks) % QW->tasks;
   if (!index)
     return progCnt;
@@ -1097,10 +1091,7 @@ queue(index)
  Warning: this is probably the worst spaghetti code in pmars; change at your
         your own risk!
  ---------------------------------------------------------------------------*/
-char   *
-get_cmd(prompt)
-  char   *prompt;
-{
+char   * get_cmd( char   *prompt){		// K&R style removed.
   static int curCmd = 0, nextCmd = 0, loopNesting;
   static long repeating = 0, loopStack[MAXLOOPNESTING];
   static char holding[MAXCMDSTR + 1], inputStr[MAXCMDSTR + 1], lastCmdStr[MAXCMDSTR + 1];
@@ -1443,11 +1434,7 @@ advance:
     wout==FORCE     always output to STDOUT
     wout==COND      output to STDOUT may be supressed by '@' or '&'
  ---------------------------------------------------------------------------*/
-void
-cdb_fputs(str, wout)
-  char   *str;
-  int     wout;
-{
+void cdb_fputs( char   *str,  int     wout){		// JS: K&R style removed.
   if ((silent != 2 || wout == FORCE) && logfile && (fputs(str, logfile) == EOF))
 #if defined(DOSALLGRAPHX)
     if (displayMode == TEXT)
@@ -1540,10 +1527,7 @@ cdb_fputs(str, wout)
 /*---------------------------------------------------------------------------
  bad_arg - report argument error
  ---------------------------------------------------------------------------*/
-void
-bad_arg(argStr)
-  char   *argStr;
-{
+void bad_arg(char   *argStr){		// JS: K&R style removed.
   sprintf(outs, badArgument, argStr);
   cdb_fputs(outs, FORCE);
 }
@@ -1551,11 +1535,7 @@ bad_arg(argStr)
  hash_str(str,length) - calculate hash value for length chars of str
  length<=3 to fit in int
  ---------------------------------------------------------------------------*/
-unsigned int
-hash_str(str, length)
-  char   *str;
-  int     length;
-{
+unsigned int hash_str( char   *str,  int     length){		// JS: K&R style removed.
   int     hash = 0, mul, i, j;
 
   for (i = 0; i < length && str[i]; ++i) {
@@ -1568,10 +1548,7 @@ hash_str(str, length)
 /*---------------------------------------------------------------------------
  substitute(in,repl,with,out) - substitute all "repl" in "in" with "with"
  ---------------------------------------------------------------------------*/
-void
-substitute(in, repl, with, out)
-  char   *in, *repl, *with, *out;
-{
+void substitute(char   *in, char *repl, char *with, char *out){		// JS: K&R style removed.
   /* caller is using all three global buffers */
   char    out2[MAXARG + 1];
   char   *pos;
@@ -1598,11 +1575,7 @@ substitute(in, repl, with, out)
 
  (others can be easily added)
  ---------------------------------------------------------------------------*/
-int
-subst_eval(inpStr, result)
-  char   *inpStr;
-  long   *result;
-{
+int subst_eval(char   *inpStr,  long   *result){
   int evalerr;
   char    buf[2][MAXARG + 1], outs2[MAXARG + 1], *pos;
   int     bi1 = 0, bi2 = 1, tmp, i;
@@ -1648,7 +1621,7 @@ subst_eval(inpStr, result)
       substitute(buf[bi1], outs2, outs, buf[bi2]);
     }
     if (warriors < MAXWARRIOR) {/* PCN where N==warriors is PC */
-      sprintf(outs, "%d", (targetID == QUEUE || targetID == PSP ?
+      sprintf(outs, "%ld", (targetID == QUEUE || targetID == PSP ?	/* JS: %d to %ld for long. */
                            0 : (targetID == WARRIOR ?
                                 W - warrior : progCnt)));
       sprintf(outs2, "PC%d", warriors);
@@ -1656,12 +1629,12 @@ subst_eval(inpStr, result)
       substitute(buf[bi1], outs2, outs, buf[bi2]);
     }
     SWITCHBI;
-    sprintf(outs, "%d", (targetID == QUEUE || targetID == PSP ?
+    sprintf(outs, "%ld", (targetID == QUEUE || targetID == PSP ? /* JS: %d to %ld for long. */
                          0 : (targetID == WARRIOR ?
                               W - warrior : progCnt)));
     substitute(buf[bi1], "PC", outs, buf[bi2]);
     SWITCHBI;
-    sprintf(outs, "%d", (cycle + (warriorsLeft ? warriorsLeft : 1) - 1) /
+    sprintf(outs, "%ld", (cycle + (warriorsLeft ? warriorsLeft : 1) - 1) / /* JS: %d replaced by %ld */
             (warriorsLeft ? warriorsLeft : 1));
     substitute(buf[bi1], "CYCLE", outs, buf[bi2]);
     SWITCHBI;
@@ -1725,11 +1698,8 @@ subst_eval(inpStr, result)
 /*---------------------------------------------------------------------------
  parse_cmd - into verb,range,argument string
  ---------------------------------------------------------------------------*/
-int
-parse_cmd(inpStr, verbStr, start, stop, argStr)
-  char   *inpStr, *verbStr, *argStr;
-  long   *start, *stop;
-{
+  // JS: removed K&R style signature.  Made it consistent with prototype (it wasn't)
+  int parse_cmd(char *inpStr, char *verbStr, long *start,  long *stop, char *argStr){
   register S32_T i;
   long    result1, result2;
 
@@ -1866,10 +1836,7 @@ help()
 /*---------------------------------------------------------------------------
  print_core - list core addresses in range start-stop
  ---------------------------------------------------------------------------*/
-void
-print_core(start, stop)
-  ADDR_T  start, stop;
-{
+void print_core(ADDR_T  start, ADDR_T stop){		//JS: K&R style removed.
   int     count = 0;
   int     showLines;
 #if defined(DOSTXTGRAPHX) || defined(DOSGRXGRAPHX) || defined(LINUXGRAPHX) \
@@ -1964,10 +1931,7 @@ print_core(start, stop)
 /*---------------------------------------------------------------------------
  set_trace - set trace bit of addresses in range start-stop
  ---------------------------------------------------------------------------*/
-void
-set_trace(start, stop)
-  ADDR_T  start, stop;
-{
+void set_trace(ADDR_T  start, ADDR_T stop){		//JS: K&R style removed.
   do {
     if (start == targetSize)
       start = 0;
@@ -1977,10 +1941,7 @@ set_trace(start, stop)
 /*---------------------------------------------------------------------------
  unset_trace - clear trace bit of addresses in range start-stop
  ---------------------------------------------------------------------------*/
-void
-unset_trace(start, stop)
-  ADDR_T  start, stop;
-{
+void unset_trace(ADDR_T  start, ADDR_T stop){		// JS: K&R style removed.
   do {
     if (start == targetSize)
       start = 0;
@@ -1990,8 +1951,7 @@ unset_trace(start, stop)
 /*---------------------------------------------------------------------------
  print_registers - show simulator status
  ---------------------------------------------------------------------------*/
-void
-print_registers()
+void print_registers(void)
 {
 #ifdef DOS16
   ADDR_T far *thisProc;
@@ -2124,10 +2084,7 @@ print_registers()
 /*---------------------------------------------------------------------------
  edit_core - modify range of core addresses
  ---------------------------------------------------------------------------*/
-void
-edit_core(start, stop)
-  ADDR_T  start, stop;
-{
+void edit_core(ADDR_T  start, ADDR_T stop){
   int evalerr;
   long    result;
   long    sstart, sstop;
@@ -2187,10 +2144,7 @@ edit_core(start, stop)
 /*---------------------------------------------------------------------------
  fill_core - fill range of core addresses with instruction
  ---------------------------------------------------------------------------*/
-void
-fill_core(start, stop)
-  ADDR_T  start, stop;
-{
+void fill_core(ADDR_T  start, ADDR_T stop){
   int evalerr;
   long    sstart, sstop;
   int     result;
@@ -2242,10 +2196,7 @@ fill_core(start, stop)
         wildcards: * matches any number of chars in target
                    ? matches one char in target
  ---------------------------------------------------------------------------*/
-int
-wildsearch(pattern, target)
-  char   *pattern, *target;
-{
+int wildsearch(char   *pattern, char *target){		// JS: got rid of K&R style.
   register char *pat = pattern, *tar = target;        /* local copies */
   while (1) {
     SKIP_SPACE(pat);                /* remove this and the next line to make */
@@ -2269,9 +2220,7 @@ wildsearch(pattern, target)
 /*---------------------------------------------------------------------------
  open_macro_file() - open macro file taking into account $PMARSHOME envvar
  ---------------------------------------------------------------------------*/
-FILE *
-open_macro_file(char *filename)
-{
+FILE * open_macro_file(char *filename){
 	char *pmarshome;
 	char buf[1002];
 	FILE *fp = fopen(filename, "r");
@@ -2296,10 +2245,7 @@ open_macro_file(char *filename)
 /*---------------------------------------------------------------------------
  load_macros() - load macros from file
  ---------------------------------------------------------------------------*/
-void
-load_macros(fnStr)
-  char   *fnStr;
-{
+void load_macros(char   *fnStr){		// JS: K&R style removed.
   int     i, j, tabIdx, macroLen, conLine;
   FILE   *mfp;
   char   *rv;
@@ -2438,10 +2384,7 @@ load_macros(fnStr)
  match_macro - compare macro name to macro definition, return ptr to
         first char after "=" in definition if match, NULL if not.
  ---------------------------------------------------------------------------*/
-char   *
-match_macro(match, macroDef)
-  char   *match, *macroDef;
-{
+char   * match_macro(char   *match, char *macroDef){		// JS: K&R style removed
   register int i;
 
   for (i = 0; (match[i] == macroDef[i]) && (macroDef[i] != '='); ++i);
@@ -2453,9 +2396,7 @@ match_macro(match, macroDef)
 /*---------------------------------------------------------------------------
  print_macros - list all macros currently in memory
  ---------------------------------------------------------------------------*/
-void
-print_macros()
-{
+void print_macros(void){
   int     count = 0, showLines, macroIdx;
 #if defined(DOSALLGRAPHX)
   if (displayMode != TEXT)
@@ -2516,10 +2457,7 @@ print_macros()
 /*---------------------------------------------------------------------------
  exec_macro - execute macro by queuing as a command line
  ---------------------------------------------------------------------------*/
-void
-exec_macro(macro)
-  char   *macro;
-{
+void exec_macro( char   *macro){
   int     macroIdx;
 
   for (macroIdx = 0; macro[macroIdx]; ++macroIdx)        /* make capital */
@@ -2544,11 +2482,7 @@ exec_macro(macro)
 /*---------------------------------------------------------------------------
  queueview - locview for queue mode: return instruction at queue(loc)
  ---------------------------------------------------------------------------*/
-char   *
-queueview(loc, outp)
-  ADDR_T  loc;
-  char   *outp;
-{
+char   * queueview(ADDR_T  loc,  char   *outp){		// JS: K&R style removed.
   char    buf[MAXSTR];
   ADDR_T  qloc = queue(loc);
 
@@ -2559,11 +2493,7 @@ queueview(loc, outp)
 /*---------------------------------------------------------------------------
  warriorview - locview for warrior mode: return instruction at warrior[loc].taskHead
  ---------------------------------------------------------------------------*/
-char   *
-warriorview(loc, outp)
-  ADDR_T  loc;
-  char   *outp;
-{
+char   * warriorview(ADDR_T  loc,  char   *outp){		// JS: K&R style removed.
   char    buf[MAXSTR];
   ADDR_T  wloc = (W - warrior == loc ? progCnt : *warrior[loc].taskHead);
 
@@ -2571,12 +2501,7 @@ warriorview(loc, outp)
   return (outp);
 }
 
-char
-       *
-pspaceview(loc, outp)
-  ADDR_T  loc;
-  char   *outp;
-{
+char       * pspaceview(ADDR_T  loc,  char   *outp){ // JS: K&R style removed.
   loc %= pSpaceSize;
   sprintf(outp, "[%4d]=%-5d\n", loc, loc ? *(pSpace[QW->pSpaceIndex] + loc) :
           QW->lastResult);
@@ -2584,10 +2509,7 @@ pspaceview(loc, outp)
 }
 #endif /* SERVER */
 
-int
-score(warnum)
-  int     warnum;
-{
+int score(int     warnum){				// JS: K&R style removed.
   int     surv, accu = 0;
   long    res;
 
@@ -2604,20 +2526,14 @@ score(warnum)
 
 /* total the number of deaths for warrior[warnum]; the "order of death"
    array is currently neither reported nor used for the score calculation */
-int
-deaths(warnum)
-  int     warnum;
-{
+int deaths(int     warnum){		// JS: K&R style removed.
   int     i, accu = 0;
   for (i = warriors; i < 2 * warriors - 1; ++i)
     accu += warrior[warnum].score[i];
   return accu;
 }
 
-void
-sort_by_score(idxV, scrV)
-  int    *idxV, *scrV;
-{
+void sort_by_score(int    *idxV, int *scrV){		// JS: K&R style removed.
   int     sorted, tmp, i;
   do {
     sorted = 1;
@@ -2635,10 +2551,7 @@ extern char *nameByAuthorScores;
 extern char *resultsAre;
 extern char *resultsWLT;
 
-void
-results(outp)
-  FILE   *outp;
-{
+void results(FILE   *outp){
   int     idxV[MAXWARRIOR], scrV[MAXWARRIOR];
   int     i, j;
   char    outs[80];
