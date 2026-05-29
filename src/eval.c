@@ -103,12 +103,7 @@ static long regAr[26];
 char    saveOper = 0;
 
 /*--------------------*/
-long
-calc(x, y, op)
-  long    x;
-  long    y;
-  int     op;
-{
+long calc(long    x,long    y,  int     op){ 		// JS: removed K&R style.
   long    z;
 
   switch (op) {
@@ -186,11 +181,7 @@ calc(x, y, op)
 }
 
 /*--------------------*/
-char   *
-getop(expr, oper)
-  char   *expr;
-  char   *oper;
-{
+char   * getop(char   *expr,char   *oper){		// JS: got rid of K&R style
   char    ch;
   switch (ch = *(expr++)) {
 
@@ -216,12 +207,7 @@ getop(expr, oper)
   return expr;
 }
 /*--------------------*/
-char   *
-getreg(expr, regId, val)
-  char   *expr;
-  int     regId;
-  long   *val;
-{
+char   * getreg(char   *expr,  int     regId,  long   *val){		// JS: Got rid of K&R style
   SKIP_SPACE(expr);
   if (*expr == '=' && *(expr + 1) != '=') {        /* assignment, not equality */
     expr = eval(-1, 0L, IDENT, expr + 1, val);
@@ -232,11 +218,7 @@ getreg(expr, regId, val)
 }
 
 /*--------------------*/
-char   *
-getval(expr, val)
-  char   *expr;
-  long   *val;
-{
+char   * getval(char   *expr,  long   *val){		// JS : got rid of K&R style
   char    buffer[BIGNUM];
   int     regId;
   int     bufptr = 0;
@@ -365,9 +347,7 @@ eval(prevPrec, val1, oper1, expr, result)
 }
 
 /*--------------------*/
-void
-reset_regs()
-{
+void reset_regs( void){			// JS: cleaned up.
   register int idx;
 
   for (idx = 0; idx < 26; ++idx)
@@ -376,20 +356,12 @@ reset_regs()
 
 /*--------------------*/
 
-void
-set_reg(regChr, val)
-  char    regChr;
-  long    val;
-{
+void set_reg(char    regChr,  long    val){			// JS: got rid of K&R style
   regAr[regChr - 'A'] = val;
 }
 
 /*--------------------*/
-int
-eval_expr(expr, result)                /* wrapper for eval() */
-  char   *expr;
-  long   *result;
-{
+int eval_expr(  char   *expr,       long   *result){      /* wrapper for eval() */ // JS: got rid of K&R style
 #ifdef DEBUG
       fprintf(stderr, "* eval *\n");
 #endif
