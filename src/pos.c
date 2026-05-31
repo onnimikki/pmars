@@ -40,10 +40,7 @@ static void rc5_schedule(U32_T *schedule, U32_T keya, U32_T keyb, unsigned int r
  *
  * or, if useExtRNG is set, RC5-32/8/12 in counter crypting mode.
  */
-S32_T
-rng(seed)
-  S32_T   seed;
-{
+S32_T rng(S32_T   seed){				// JS: K&R style removed.
   register S32_T temp = seed;
   if (!useExtRNG) {
       temp = 16807 * (temp % 127773) - 2836 * (temp / 127773);
