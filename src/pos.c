@@ -137,7 +137,8 @@ init_rc5(U32_T *schedule)
 {
     U32_T a = 0, b = 0;
     int i, j;
-    unsigned char *p = SWITCH_F;
+        char *p = SWITCH_F;   // removed unsigned as it's signed in globals.h.
+    //unsigned char *p = SWITCH_F;   // defined in globals.h extern char *SWITCH_F;
     while (*p) {
 	for (i=0; *p && i<4; i++, p++)  a ^= *p << (i*8);
 	for (i=0; *p && i<4; i++, p++)  b ^= *p << (i*8);
