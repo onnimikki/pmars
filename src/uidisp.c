@@ -246,11 +246,7 @@ ukey2macro(ucode, buf)
 #endif                                /* if ! defined (CURSESGRAPHX) */
 
 /* convert a control character (asc < 32) into a macro string "m ctrl-?" */
-char   *
-ckey2macro(ccode, buf)
-  int     ccode;
-  char   *buf;
-{
+char   * ckey2macro(int     ccode,  char   *buf){		// JS: K&R style removed.
   sprintf(buf, " m ctrl-%c\n", ccode + 96);
   return buf;
 }
