@@ -172,11 +172,7 @@ xwin_decode(inputs, clip)
 
 /*******************************************************************/
 
-void
-print_usage(clopt)
-  clp_opt_t clopt[];
-
-{
+void print_usage(clp_opt_t clopt[]){		// JS: got rid of K&R style
   clp_opt_t *clip;
   int     i;
 
@@ -216,11 +212,7 @@ print_usage(clopt)
  * read from the command line, command file, or stdin *
  ******************************************************/
 
-int
-next_input(filep, inputs)
-  FILE   *filep;
-  char   *inputs;
-{
+int next_input(FILE   *filep, char   *inputs){		// JS: got rid of K&R style
   int     i;
   if (filep == NULL) {                /* read from command line */
     if (argc) {
@@ -256,13 +248,7 @@ next_input(filep, inputs)
  * Read the options (called recursively) This is the heart of clparse.c *
  ************************************************************************/
 
-int
-clp_parse(clopt, filep)
-  clp_opt_t clopt[];
-  FILE   *filep;
-
-{
-
+int clp_parse(clp_opt_t clopt[], FILE   *filep){		// JS: got rid of K&R style
   enum {
     NONE, OPTION, ARGUMENT, RANGE, TOO_MANY, MEMORY, FILENAME, OLDERROR
   }       code;
@@ -449,7 +435,7 @@ ERROR:
   return (CLP_NOGOOD);
 }
 
-int
+/* int
 #ifdef PARSETEST
 main(largc, largv)
 #else
@@ -458,8 +444,14 @@ parse_param(largc, largv)
 
   int     largc;
   char  **largv;
-{
+{ */
 
+#ifdef PARSETEST
+int main(int     largc, char  **largv){		// JS: got rid of K&R style.
+#else
+int parse_param(int     largc, char  **largv){ 		// JS: got rid of K&R style.
+#endif
+  
   int     result;
   clp_opt_t *clip;
   int     i;
