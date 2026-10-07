@@ -1935,37 +1935,45 @@ int parse(char   *expr, mem_struct *cell, ADDR_T  loc){
   sspnt = 1 - sspnt;
 
   for (aline = sline[sspnt], line = (uShrt) loc; aline;
-       aline = aline->nextline) {
+       aline = aline->nextline) {									// for loop ZZ1
     dfashell(aline->vline, &tmp);
-    if (errnum == 0)
-      if (opcode < OPNUM)
+    if (errnum == 0){												// JS: if AAA1
+      if (opcode < OPNUM){											// JS: if AAB1
         if ((evalerrA = eval_expr(A_expr, &resultA)) < OK_EXPR) {
-          if (evalerrA == DIV_ZERO)
+          if (evalerrA == DIV_ZERO){  	// JS: explicit curly brace added.  AA1
             errprn(DIVERR, aline, "");
-          else
+            }							// JS: explicit curly brace added.  AA2
+          else{							// JS: explicit curly brace added.  AB1
             errprn(EVLERR, aline, "");
+            }							// JS: explicit curly brace added	AB2
         } else if ((evalerrB = eval_expr(B_expr, &resultB)) < OK_EXPR) {
-          if (evalerrB == DIV_ZERO)
+          if (evalerrB == DIV_ZERO){  	// JS: explicit curly brace added.	AC1
             errprn(DIVERR, aline, "");
-          else
+            }							// JS: explicit curly brace added.	AC2
+          else{							// JS: explicit curly brace added.	AD1
             errprn(EVLERR, aline, "");
+            }							// JS: explicit curly brace added.	AD2
         } else {
-          if (evalerrA == OVERFLOW || evalerrB == OVERFLOW)
+          if (evalerrA == OVERFLOW || evalerrB == OVERFLOW){ // JS: curly.	AE1
             errprn(OFLERR, aline, "");
+            }												 // JS: curly. 	AE2
           cell->opcode = tmp.opcode;
           cell->A_mode = tmp.A_mode;
           cell->B_mode = tmp.B_mode;
           cell->A_value = (ADDR_T) normalize(resultA);
           cell->B_value = (ADDR_T) normalize(resultB);
-          if ((cell->debuginfo = (dbginfo ? TRUE : FALSE)) != FALSE)
+          if ((cell->debuginfo = (dbginfo ? TRUE : FALSE)) != FALSE) { // JS: curly AF1
             debugState = BREAK;
+            }															// JS: curly AF2
           cell++, line++;
           if (++dloc >= coreSize) {
             dloc -= coreSize;
             cell -= coreSize;
           }
         }
-  }
+      }															// JS: if end AAA2
+    }															// JS: if end AAB2
+  }																	// for loop end ZZ2
   disposeline(sline[0]);
   disposeline(sline[1]);
   sline[0] = sline[1] = NULL;
