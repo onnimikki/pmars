@@ -892,8 +892,8 @@ int cdb( char   *message){ // JS:  Modified function signature to remove K&R sty
 #else
 #if defined(DOSTXTGRAPHX)
 #if defined(CURSESGRAPHX)
-      printf(pressAnyKeyToContinue);
-      getch();
+      printf("%s",pressAnyKeyToContinue);  // format string is not a string literal
+  getch();
       clear_page5();
 #endif /* CURSESGRAPHX */
       switch_page(CDB_PAGE);
@@ -1435,12 +1435,14 @@ advance:
     wout==COND      output to STDOUT may be supressed by '@' or '&'
  ---------------------------------------------------------------------------*/
 void cdb_fputs( char   *str,  int     wout){		// JS: K&R style removed.
-  if ((silent != 2 || wout == FORCE) && logfile && (fputs(str, logfile) == EOF))
+  if ((silent != 2 || wout == FORCE) && logfile && (fputs(str, logfile) == EOF)){  // JS: if ABABAB explicit curly added.
 #if defined(DOSALLGRAPHX)
-    if (displayMode == TEXT)
+    if (displayMode == TEXT){							// JS: explicit curly added.
       aputs5(writeErrorDiskFull, NORMAL_ATTR);
-    else
+    }
+    else{
       grputs(writeErrorDiskFull);
+    }
 #else
 #if defined(DOSTXTGRAPHX)
     aputs5(writeErrorDiskFull, NORMAL_ATTR);
@@ -1472,23 +1474,29 @@ void cdb_fputs( char   *str,  int     wout){		// JS: K&R style removed.
 #endif /* GRX */
 #endif /* TXT */
 #endif /* ALL */
+}													// JS: end if from ABABAB
 
-  if ((!silent) || (wout == FORCE))
+  if ((!silent) || (wout == FORCE)){				// JS: start if CDCDCD explicit curly added.
 #if defined(DOSALLGRAPHX)
     if (displayMode == TEXT) {
-      if (printAttr)
+      if (printAttr){								// JS: explicit curly added.
         aputs5(str, printAttr << 12);
-      else
+	  }												// JS: explicit curly added.
+      else{											// JS: explicit curly added.
         aputs5(str, NORMAL_ATTR);
-    } else
+      }												// JS: explicit curly added.
+    } else{											// JS: explicit curly added.
       grputs(str);
+      }												// JS: explicit curly added.	
   printAttr = 0;
 #else
 #if defined(DOSTXTGRAPHX)
-    if (printAttr)
+    if (printAttr){									// JS: explicit curly added.
       aputs5(str, printAttr << 12);
-    else
+    }												// JS: explicit curly added.
+    else{											// JS: explicit curly added.
       aputs5(str, NORMAL_ATTR);
+    }												// JS: explicit curly added.
   printAttr = 0;
 #else
 #if defined(DOSGRXGRAPHX)
@@ -1523,6 +1531,7 @@ void cdb_fputs( char   *str,  int     wout){		// JS: K&R style removed.
 #endif /* GRX */
 #endif /* TXT */
 #endif /* ALL */
+}									// JS: end if CDCDCD
 }
 /*---------------------------------------------------------------------------
  bad_arg - report argument error
