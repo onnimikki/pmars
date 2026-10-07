@@ -543,7 +543,7 @@ int cdb( char   *message){ // JS:  Modified function signature to remove K&R sty
     case DIS_H:
     case DI_H:
     case D_H:
-      if (argStr) {
+    /*  if (argStr)  { */ // JS: always evaluates to true, so comment out + matching else at 610 (AAAAAA)
         if (((i = hash_str(argStr, 3)) == CLE_H) || (i == CLS_H)) {
 #if defined(DOSALLGRAPHX)
           if (displayMode == TEXT)
@@ -607,8 +607,8 @@ int cdb( char   *message){ // JS:  Modified function signature to remove K&R sty
 #endif
           }
         }
-      } else
-        cdb_fputs(usageDisplay, FORCE);
+     /* } else */ // JS: (AAAAAA) always evaluates to true, so commented out.
+      /*  cdb_fputs(usageDisplay, FORCE); */
       break;
 #endif /* CLO_H */
     case ECH_H:
