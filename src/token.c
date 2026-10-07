@@ -86,10 +86,12 @@ char   * pstrcat(char   *s1, char *s2){		// JS: got rid of K&R style.
 /* ********************************************************************** */
 
 /* return src of char in charset. charset is a string */
-uChar 
+/*uChar 
 ch_in_set(c, s)
   uShrt   c;
   char   *s;
+{*/
+uChar ch_in_set(uShrt   c, char   *s)		// JS: got rid of K&R style.
 {
   char    cc;
   register char a;
@@ -105,9 +107,7 @@ ch_in_set(c, s)
 /*
  * return src of str in charset. charset is a string set. case is significant
  */
-uChar 
-str_in_set(str, s)
-  char   *str, *s[];
+uChar  str_in_set(char   *str, char *s[]) 		// JS: got rid of K&R style.
 {
   register uChar i;
   for (i = 0; *s[i] && strcmp(str, s[i]); i++);
@@ -117,11 +117,13 @@ str_in_set(str, s)
 /* ********************************************************************** */
 
 /* return next char which is non-whitespace char */
-uChar 
+/*uChar 
 skip_space(str, i)
   char   *str;
   uShrt   i;
 {
+*/
+uChar skip_space(char   *str, uShrt   i){  // JS: got rid of K&R style
   register uChar idx;
   idx = (uChar) i;
   while (isspace(str[idx]))
@@ -131,10 +133,11 @@ skip_space(str, i)
 
 /* ********************************************************************** */
 
-void 
+/* void 
 to_upper(str)
   char   *str;
-{
+{*/
+void to_upper(char   *str){ // JS: got rid of K&R style
   while ((*str = toupper_(*str)) != '\0')
     str++;
 }
@@ -142,11 +145,12 @@ to_upper(str)
 /* ********************************************************************** */
 
 /* Get token which depends on the first letter. token need to be allocated. */
-int 
+/*int 
 get_token(str, curIndex, token)
   char   *str, *token;
   uChar  *curIndex;
-{
+{*/
+int get_token(char   *str, uChar  *curIndex, char *token){  // JS: got rid of K&R style.
   register uChar src, dst = 0;
   register int ch;                /* int for ctype compliance */
   int     tokenType;
