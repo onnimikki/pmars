@@ -42,11 +42,7 @@
 
 /* ********************************************************************** */
 
-char   *
-pstrchr(s, c)
-  char   *s;
-  int     c;
-{
+char   * pstrchr(char   *s,  int     c){		// JS: got rid of K&R style.
   do {
     if ((int) *s == c)
       return s;
@@ -57,10 +53,7 @@ pstrchr(s, c)
 
 /* ********************************************************************** */
 
-char   *
-pstrdup(s)
-  char   *s;
-{
+char   * pstrdup(char   *s){		// JS: got rid of K&R style.
   char   *p, *q;
   register int i;
 
@@ -78,10 +71,7 @@ pstrdup(s)
 
 /* ********************************************************************** */
 
-char   *
-pstrcat(s1, s2)
-  char   *s1, *s2;
-{
+char   * pstrcat(char   *s1, char *s2){		// JS: got rid of K&R style.
   register char *p = s1;
 
   while (*p)
