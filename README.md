@@ -1,6 +1,8 @@
 This is a fork of the official Core War pMARS application.  I've removed the K&R style function definitions to make it a more straight-forward compile on MacOS. -James
 
-Latest development version is 0.9.6-dev found at https://corewar.co.uk/pmars.htm.  They don't appear to be on github.
+When I started this there wasn't a GitHub repo.  As I'm making this public I have discovered that there is a new official GitHub repo here: https://github.com/pmars-org/pmars
+
+Clearly, I'll need to redo this but as a fork from the official GitHub repo.
 
 =========================================================================
 README for pMARS version 0.9.0 - portable corewar system with ICWS'94 extensions
